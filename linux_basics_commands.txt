@@ -1,0 +1,99 @@
+# ============================================================
+# Linux Basics - DevOps Assignment
+# All commands used, in the order they were run
+# Author: Shaik Mohammad Kaif
+# Environment: Ubuntu (WSL), Bash
+# ============================================================
+
+# ------------------------------------------------------------
+# 1. Creating and Renaming Files/Directories
+# ------------------------------------------------------------
+
+# Task 1: Create a directory named test_dir
+mkdir test_dir
+ls                                  # confirm it exists
+
+# Task 2: Create an empty file example.txt inside test_dir
+cd test_dir
+touch example.txt
+
+# Task 3: Rename example.txt to renamed_example.txt
+mv example.txt renamed_example.txt
+
+# ------------------------------------------------------------
+# 2. Viewing File Contents
+# ------------------------------------------------------------
+
+# Task 4: Display the contents of /etc/passwd
+cd ..                               # test_dir -> home folder
+cd ..                               # home folder -> /home
+cd ..                               # /home -> /
+cd etc
+cat passwd
+# (same result from anywhere: cat /etc/passwd)
+
+# Task 5: First 5 lines of /etc/passwd
+head -n 5 passwd
+
+# Task 6: Last 5 lines of /etc/passwd
+tail -n 5 passwd
+
+# ------------------------------------------------------------
+# 3. Searching for Patterns
+# ------------------------------------------------------------
+
+# Task 7: Find all lines containing "root" in /etc/passwd
+cat passwd | grep root
+# (equivalent: grep root /etc/passwd)
+
+# ------------------------------------------------------------
+# 4. Zipping and Unzipping
+# ------------------------------------------------------------
+
+# Go back to the home folder
+cd /home/shaik_mohammad_kaif
+
+# zip was not installed, so install it first
+sudo apt install zip
+
+# Task 8: Compress test_dir into test_dir.zip
+zip -r test_dir.zip test_dir/
+
+# Task 9: Unzip test_dir.zip into a new directory unzipped_dir
+unzip test_dir.zip -d unzipped_dir
+
+# ------------------------------------------------------------
+# 5. Downloading Files
+# ------------------------------------------------------------
+
+# Task 10: Download a file using wget (saved as file "1")
+wget "https://jsonplaceholder.typicode.com/posts/1"
+
+# ------------------------------------------------------------
+# 6. Changing Permissions
+# ------------------------------------------------------------
+
+# Task 11: Create secure.txt and make it read-only for everyone
+cd test_dir
+touch secure.txt
+ls -al                              # before: -rw-r--r--
+chmod a=r secure.txt
+ls -al                              # after:  -r--r--r--
+
+# ------------------------------------------------------------
+# 7. Working with Environment Variables
+# ------------------------------------------------------------
+
+# Task 12: Set MY_VAR and verify it
+export MY_VAR="Hello, Linux!"
+echo $MY_VAR                        # prints: Hello, Linux!
+
+# ------------------------------------------------------------
+# Commands that FAILED during practice (and why)
+# ------------------------------------------------------------
+# cd..                              -> needs a space: cd ..
+# zip -r test_dir.zip /test_dir     -> leading / means filesystem root; use test_dir/
+# zip ... (before install)          -> "zip: command not found"; fixed with sudo apt install zip
+# chmod +r -rw secure.txt           -> +r was treated as a file name
+# chmod r secure.txt                -> missing operator (+, - or =); correct: chmod a=r secure.txt
+# echo $my_var                      -> empty; variable names are case-sensitive (use $MY_VAR)
